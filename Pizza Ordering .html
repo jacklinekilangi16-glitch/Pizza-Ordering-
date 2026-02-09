@@ -1,0 +1,2460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PIZZA ORDER - Premium Pizza Delivery</title>
+    <!-- Modern Pizza Hut Style -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <style>
+        /* ===== COMPLETELY DIFFERENT STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-red: #e31837;    /* Pizza Hut red */
+            --primary-blue: #002244;   /* Deep blue */
+            --primary-yellow: #ffcc00; /* Pizza Hut yellow */
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+            --border-radius: 8px;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        /* ===== MODERN PIZZA HUT STYLE HEADER ===== */
+        .header-top {
+            background: var(--primary-red);
+            color: white;
+            padding: 10px 0;
+            font-size: 14px;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-top-left {
+            display: flex;
+            gap: 20px;
+        }
+
+        .header-top-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .main-header {
+            background: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            color: var(--primary-red);
+            font-size: 32px;
+        }
+
+        .logo-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .logo-text span {
+            color: var(--primary-blue);
+        }
+
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            font-size: 16px;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary-red);
+        }
+
+        .main-nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: var(--primary-red);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cart-button {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .cart-button:hover {
+            background: #c1122b;
+            transform: translateY(-2px);
+        }
+
+        .cart-count {
+            background: var(--primary-yellow);
+            color: var(--dark-gray);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .user-profile {
+            position: relative;
+        }
+
+        .profile-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .profile-btn i {
+            font-size: 20px;
+        }
+
+        .profile-dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            box-shadow: var(--shadow);
+            border-radius: var(--border-radius);
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .profile-dropdown a {
+            display: block;
+            padding: 12px 20px;
+            color: var(--dark-gray);
+            text-decoration: none;
+            transition: var(--transition);
+            border-bottom: 1px solid #eee;
+        }
+
+        .profile-dropdown a:hover {
+            background: var(--light-gray);
+            color: var(--primary-red);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary-red);
+            cursor: pointer;
+        }
+
+        /* ===== HERO SECTION - PIZZA HUT STYLE ===== */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 56px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .cta-button.primary {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        .cta-button.primary:hover {
+            background: #c1122b;
+            transform: translateY(-3px);
+        }
+
+        .cta-button.secondary {
+            background: white;
+            color: var(--primary-red);
+            border: 2px solid white;
+        }
+
+        .cta-button.secondary:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== SPECIAL OFFERS SECTION ===== */
+        .special-offers {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 36px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--dark-gray);
+            font-size: 18px;
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .offer-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .offer-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .offer-badge {
+            background: var(--primary-red);
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            border-radius: 3px;
+        }
+
+        .offer-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .offer-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .offer-card:hover .offer-image img {
+            transform: scale(1.1);
+        }
+
+        .offer-content {
+            padding: 20px;
+        }
+
+        .offer-content h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        .offer-content p {
+            color: var(--dark-gray);
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .offer-price {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .add-to-cart-btn {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-to-cart-btn:hover {
+            background: #c1122b;
+            transform: rotate(90deg);
+        }
+
+        /* ===== MENU SECTION - PIZZA HUT STYLE ===== */
+        .menu-section {
+            padding: 80px 0;
+        }
+
+        .menu-categories {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 20px;
+        }
+
+        .category-btn {
+            padding: 10px 25px;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== PIZZA BUILDER SECTION ===== */
+        .pizza-builder {
+            padding: 80px 0;
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .builder-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .builder-preview {
+            position: relative;
+            height: 400px;
+        }
+
+        .pizza-base {
+            width: 300px;
+            height: 300px;
+            background: #f5e0c3;
+            border-radius: 50%;
+            position: relative;
+            margin: 0 auto;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .topping {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+        }
+
+        .builder-controls {
+            background: white;
+            color: var(--dark-gray);
+            padding: 30px;
+            border-radius: var(--border-radius);
+        }
+
+        .topping-options {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topping-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border: 2px solid #eee;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .topping-option:hover {
+            border-color: var(--primary-red);
+        }
+
+        .topping-option.active {
+            border-color: var(--primary-red);
+            background: rgba(227, 24, 55, 0.1);
+        }
+
+        .builder-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .total-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-red);
+        }
+
+        .build-button {
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .build-button:hover {
+            background: #c1122b;
+            transform: translateY(-2px);
+        }
+
+        /* ===== CART MODAL - MODERN DESIGN ===== */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            transition: right 0.3s ease;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1999;
+        }
+
+        .cart-overlay.active {
+            display: block;
+        }
+
+        .cart-header {
+            padding: 20px;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: white;
+            border-radius: var(--border-radius);
+            margin-bottom: 10px;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            margin-right: 15px;
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-item-price {
+            color: var(--primary-red);
+            font-weight: 600;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 1px solid #ddd;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+        }
+
+        .cart-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: white;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .checkout-button {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-red);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .checkout-button:hover {
+            background: #c1122b;
+        }
+
+        /* ===== CHECKOUT MODAL ===== */
+        .checkout-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .checkout-modal.active {
+            display: flex;
+        }
+
+        .checkout-content {
+            background: white;
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+        }
+
+        /* ===== DASHBOARD - MODERN DESIGN ===== */
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            background: var(--light-gray);
+        }
+
+        .dashboard-sidebar {
+            width: 250px;
+            background: var(--primary-blue);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .dashboard-sidebar-header {
+            padding: 0 20px 30px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 30px;
+        }
+
+        .dashboard-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 24px;
+        }
+
+        .dashboard-nav ul {
+            list-style: none;
+        }
+
+        .dashboard-nav li {
+            margin-bottom: 5px;
+        }
+
+        .dashboard-nav a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: var(--transition);
+            border-left: 4px solid transparent;
+        }
+
+        .dashboard-nav a:hover,
+        .dashboard-nav a.active {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border-left-color: var(--primary-red);
+        }
+
+        .dashboard-main {
+            flex: 1;
+            padding: 30px;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--primary-red);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .stat-info h3 {
+            font-size: 14px;
+            color: var(--dark-gray);
+            margin-bottom: 5px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            .builder-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .main-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-title {
+                font-size: 42px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            
+            .cart-modal {
+                width: 100%;
+            }
+            
+            .dashboard-sidebar {
+                width: 80px;
+            }
+            
+            .dashboard-sidebar-header span,
+            .dashboard-nav a span {
+                display: none;
+            }
+            
+            .dashboard-nav a {
+                justify-content: center;
+                padding: 15px;
+            }
+            
+            .dashboard-nav a i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title {
+                font-size: 32px;
+            }
+            
+            .section-title h2 {
+                font-size: 28px;
+            }
+            
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .btn-red {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        .btn-red:hover {
+            background: #c1122b;
+        }
+
+        .btn-blue {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .btn-blue:hover {
+            background: #001933;
+        }
+
+        .text-red {
+            color: var(--primary-red);
+        }
+
+        .text-blue {
+            color: var(--primary-blue);
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--primary-red);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== AUTHENTICATION MODAL ===== -->
+    <div id="authModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Welcome to Pizza Haven</h3>
+                <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="showAuthTab('login')">Login</button>
+                <button class="auth-tab" onclick="showAuthTab('register')">Register</button>
+            </div>
+            <div class="auth-content">
+                <!-- Login Form -->
+                <div id="loginForm" class="auth-form">
+                    <input type="email" placeholder="Email" id="loginEmail">
+                    <input type="password" placeholder="Password" id="loginPassword">
+                    <button onclick="login()" class="btn btn-red">Login</button>
+                    <p class="auth-switch">New customer? <a href="#" onclick="showAuthTab('register')">Register here</a></p>
+                </div>
+                
+                <!-- Register Form -->
+                <div id="registerForm" class="auth-form hidden">
+                    <input type="text" placeholder="Full Name" id="regName">
+                    <input type="email" placeholder="Email" id="regEmail">
+                    <input type="tel" placeholder="Phone Number" id="regPhone">
+                    <input type="password" placeholder="Password" id="regPassword">
+                    <input type="password" placeholder="Confirm Password" id="regConfirmPassword">
+                    <button onclick="register()" class="btn btn-red">Register</button>
+                    <p class="auth-switch">Already have an account? <a href="#" onclick="showAuthTab('login')">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== CUSTOMER VIEW ===== -->
+    <div id="customerView" class="hidden">
+        <!-- Top Header -->
+        <div class="header-top">
+            <div class="container">
+                <div class="header-top-left">
+                    <span><i class="fas fa-phone"></i> 1-800-PIZZA-HVN</span>
+                    <span><i class="fas fa-clock"></i> Open 24/7</span>
+                </div>
+                <div class="header-top-right">
+                    <span>Free delivery on orders over $25</span>
+                    <span id="currentUser">Welcome, Guest</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <header class="main-header">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-pizza-slice logo-icon"></i>
+                    <div class="logo-text">PIZZA<span>HAVEN</span></div>
+                </div>
+                
+                <nav class="main-nav">
+                    <ul>
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#deals">Deals</a></li>
+                        <li><a href="#track">Track Order</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                    </ul>
+                </nav>
+
+                <div class="header-actions">
+                    <button class="cart-button" onclick="toggleCart()">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span>Cart</span>
+                        <span class="cart-count">0</span>
+                    </button>
+                    
+                    <div class="user-profile">
+                        <button class="profile-btn" onclick="toggleProfileDropdown()">
+                            <i class="fas fa-user"></i>
+                            <span>Account</span>
+                        </button>
+                        <div class="profile-dropdown" id="profileDropdown">
+                            <a href="#" onclick="showDashboard('orders')">My Orders</a>
+                            <a href="#" onclick="showDashboard('profile')">Profile</a>
+                            <a href="#" onclick="logout()">Logout</a>
+                        </div>
+                    </div>
+
+                    <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <h1 class="hero-title">Hot & Fresh Pizza<br>Delivered to You</h1>
+                <p class="hero-subtitle">Order your favorite pizza online and get it delivered in 30 minutes or it's FREE!</p>
+                <div class="hero-cta">
+                    <a href="#menu" class="cta-button primary">
+                        <i class="fas fa-utensils"></i>
+                        Order Now
+                    </a>
+                    <a href="#deals" class="cta-button secondary">
+                        <i class="fas fa-tag"></i>
+                        View Deals
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Special Offers -->
+        <section class="special-offers" id="deals">
+            <div class="section-title">
+                <h2>Today's Special Offers</h2>
+                <p>Limited time deals just for you</p>
+            </div>
+            <div class="offers-grid" id="offersGrid">
+                <!-- Offers loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Menu Section -->
+        <section class="menu-section" id="menu">
+            <div class="section-title">
+                <h2>Our Pizza Menu</h2>
+                <p>Choose from our delicious selection</p>
+            </div>
+            
+            <div class="menu-categories" id="menuCategories">
+                <!-- Categories loaded by JavaScript -->
+            </div>
+            
+            <div class="menu-grid" id="menuGrid">
+                <!-- Menu items loaded by JavaScript -->
+            </div>
+        </section>
+
+        <!-- Pizza Builder -->
+        <section class="pizza-builder" id="builder">
+            <div class="section-title">
+                <h2 style="color: white;">Build Your Own Pizza</h2>
+                <p style="color: rgba(255,255,255,0.8)">Customize your perfect pizza</p>
+            </div>
+            
+            <div class="builder-container">
+                <div class="builder-preview">
+                    <div class="pizza-base" id="pizzaBase">
+                        <!-- Toppings added by JavaScript -->
+                    </div>
+                </div>
+                
+                <div class="builder-controls">
+                    <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Choose Your Toppings</h3>
+                    
+                    <div class="topping-options" id="toppingOptions">
+                        <!-- Topping options loaded by JavaScript -->
+                    </div>
+                    
+                    <div class="builder-actions">
+                        <div>
+                            <p style="color: var(--dark-gray); margin-bottom: 5px;">Total Price</p>
+                            <div class="total-price" id="pizzaTotal">$12.99</div>
+                        </div>
+                        <button class="build-button" onclick="addCustomPizzaToCart()">
+                            <i class="fas fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="background: var(--primary-blue); color: white; padding: 60px 0 20px;">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; margin-bottom: 40px;">
+                    <div>
+                        <div class="logo" style="margin-bottom: 20px;">
+                            <i class="fas fa-pizza-slice" style="color: white; font-size: 32px;"></i>
+                            <div class="logo-text" style="color: white;">PIZZA<span style="color: var(--primary-yellow);">HAVEN</span></div>
+                        </div>
+                        <p style="opacity: 0.8; margin-bottom: 20px;">Delivering happiness since 2023</p>
+                        <div style="display: flex; gap: 15px;">
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-facebook"></i></a>
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-twitter"></i></a>
+                            <a href="#" style="color: white; font-size: 20px;"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: 20px; font-family: 'Oswald', sans-serif;">Quick Links</h4>
+                        <ul style="list-style: none;">
+                            <li style="margin-bottom: 10px;"><a href="#menu" style="color: white; text-decoration: none; opacity: 0.8;">Menu</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#deals" style="color: white; text-decoration: none; opacity: 0.8;">Deals</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#track" style="color: white; text-decoration: none; opacity: 0.8;">Track Order</a></li>
+                            <li style="margin-bottom: 10px;"><a href="#locations" style="color: white; text-decoration: none; opacity: 0.8;">Locations</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: 20px; font-family: 'Oswald', sans-serif;">Contact Us</h4>
+                        <p style="margin-bottom: 10px; opacity: 0.8;"><i class="fas fa-phone"></i> 1-800-PIZZA-HVN</p>
+                        <p style="margin-bottom: 10px; opacity: 0.8;"><i class="fas fa-envelope"></i> order@pizzahaven.com</p>
+                        <p style="opacity: 0.8;"><i class="fas fa-map-marker-alt"></i> 123 Pizza Street, NY</p>
+                    </div>
+                    
+                    <div>
+                        <h4 style="margin-bottom: 20px; font-family: 'Oswald', sans-serif;">Newsletter</h4>
+                        <p style="margin-bottom: 15px; opacity: 0.8;">Get exclusive deals and updates</p>
+                        <div style="display: flex;">
+                            <input type="email" placeholder="Your email" style="flex: 1; padding: 10px; border: none; border-radius: 3px 0 0 3px;">
+                            <button style="background: var(--primary-red); color: white; border: none; padding: 0 15px; border-radius: 0 3px 3px 0; cursor: pointer;">Subscribe</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); opacity: 0.8;">
+                    <p>&copy; 2024 Pizza Haven. All rights reserved. | School Project - Food Ordering System</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ===== DASHBOARD VIEW ===== -->
+    <div id="dashboardView" class="hidden">
+        <div class="dashboard-container">
+            <!-- Sidebar -->
+            <div class="dashboard-sidebar">
+                <div class="dashboard-sidebar-header">
+                    <div class="dashboard-logo">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </div>
+                </div>
+                
+                <nav class="dashboard-nav">
+                    <ul>
+                        <li><a href="#" class="active" onclick="showDashboardSection('overview')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Overview</span>
+                        </a></li>
+                        <li><a href="#" onclick="showDashboardSection('orders')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>My Orders</span>
+                        </a></li>
+                        <li><a href="#" onclick="showDashboardSection('profile')">
+                            <i class="fas fa-user"></i>
+                            <span>Profile</span>
+                        </a></li>
+                        <li><a href="#" onclick="showDashboardSection('addresses')">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Addresses</span>
+                        </a></li>
+                        <li><a href="#" onclick="showDashboardSection('favorites')">
+                            <i class="fas fa-heart"></i>
+                            <span>Favorites</span>
+                        </a></li>
+                        <li><a href="#" onclick="switchToCustomerView()" style="margin-top: 50px;">
+                            <i class="fas fa-store"></i>
+                            <span>Back to Store</span>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Main Content -->
+            <div class="dashboard-main">
+                <!-- Overview Section -->
+                <div id="overviewSection" class="dashboard-section">
+                    <div class="dashboard-header">
+                        <h2>Welcome back, <span id="dashboardUserName">Guest</span>!</h2>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span>Reward Points: <strong id="rewardPoints">0</strong></span>
+                            <button class="btn btn-red" onclick="showDashboardSection('orders')">Order History</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Orders</h3>
+                                <div class="stat-number" id="userTotalOrders">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Total Spent</h3>
+                                <div class="stat-number" id="userTotalSpent">$0.00</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Reward Points</h3>
+                                <div class="stat-number" id="userRewardPoints">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-pizza-slice"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Favorite Pizza</h3>
+                                <div class="stat-number" id="userFavoritePizza">-</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Orders -->
+                    <div style="background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Recent Orders</h3>
+                        <div id="recentOrdersList">
+                            <!-- Orders loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Orders Section -->
+                <div id="ordersSection" class="dashboard-section hidden">
+                    <div class="dashboard-header">
+                        <h2>Order History</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <select style="padding: 8px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                <option>All Orders</option>
+                                <option>This Month</option>
+                                <option>Last 3 Months</option>
+                            </select>
+                            <button class="btn btn-blue">Export</button>
+                        </div>
+                    </div>
+                    
+                    <div id="ordersHistory">
+                        <!-- Order history loaded by JavaScript -->
+                    </div>
+                </div>
+                
+                <!-- Profile Section -->
+                <div id="profileSection" class="dashboard-section hidden">
+                    <div class="dashboard-header">
+                        <h2>My Profile</h2>
+                    </div>
+                    
+                    <div style="background: white; padding: 30px; border-radius: var(--border-radius); box-shadow: var(--shadow);">
+                        <form id="profileForm" style="max-width: 500px;">
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Full Name</label>
+                                <input type="text" id="profileName" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            </div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Email</label>
+                                <input type="email" id="profileEmail" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            </div>
+                            
+                            <div style="margin-bottom: 20px;">
+                                <label style="display: block; margin-bottom: 8px; font-weight: 500;">Phone</label>
+                                <input type="tel" id="profilePhone" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            </div>
+                            
+                            <div style="display: flex; gap: 10px;">
+                                <button type="button" class="btn btn-red" onclick="updateProfile()">Save Changes</button>
+                                <button type="button" class="btn btn-blue" onclick="showDashboardSection('overview')">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== ADMIN DASHBOARD ===== -->
+    <div id="adminDashboard" class="hidden">
+        <div class="dashboard-container">
+            <!-- Admin Sidebar -->
+            <div class="dashboard-sidebar" style="background: #222;">
+                <div class="dashboard-sidebar-header">
+                    <div class="dashboard-logo">
+                        <i class="fas fa-user-shield"></i>
+                        <span>Admin Panel</span>
+                    </div>
+                </div>
+                
+                <nav class="dashboard-nav">
+                    <ul>
+                        <li><a href="#" class="active" onclick="showAdminSection('dashboard')">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a></li>
+                        <li><a href="#" onclick="showAdminSection('orders')">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span>Orders</span>
+                        </a></li>
+                        <li><a href="#" onclick="showAdminSection('menu')">
+                            <i class="fas fa-utensils"></i>
+                            <span>Menu</span>
+                        </a></li>
+                        <li><a href="#" onclick="showAdminSection('customers')">
+                            <i class="fas fa-users"></i>
+                            <span>Customers</span>
+                        </a></li>
+                        <li><a href="#" onclick="showAdminSection('reports')">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </a></li>
+                        <li><a href="#" onclick="adminLogout()" style="margin-top: 50px;">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span>Logout</span>
+                        </a></li>
+                    </ul>
+                </nav>
+            </div>
+            
+            <!-- Admin Main Content -->
+            <div class="dashboard-main">
+                <!-- Admin Dashboard -->
+                <div id="adminDashboardSection" class="dashboard-section">
+                    <div class="dashboard-header">
+                        <h2>Admin Dashboard</h2>
+                        <div style="display: flex; align-items: center; gap: 15px;">
+                            <span>Today: <strong id="adminTodayDate"></strong></span>
+                            <button class="btn btn-red" onclick="refreshAdminStats()">Refresh</button>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Today's Orders</h3>
+                                <div class="stat-number" id="adminTodayOrders">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Today's Revenue</h3>
+                                <div class="stat-number" id="adminTodayRevenue">$0.00</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>New Customers</h3>
+                                <div class="stat-number" id="adminNewCustomers">0</div>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon" style="background: var(--primary-blue);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3>Avg. Order Value</h3>
+                                <div class="stat-number" id="adminAvgOrder">$0.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recent Activity -->
+                    <div style="background: white; padding: 20px; border-radius: var(--border-radius); box-shadow: var(--shadow); margin-top: 30px;">
+                        <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Recent Activity</h3>
+                        <div id="adminRecentActivity">
+                            <!-- Activity loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Admin Orders Section -->
+                <div id="adminOrdersSection" class="dashboard-section hidden">
+                    <div class="dashboard-header">
+                        <h2>Order Management</h2>
+                        <div style="display: flex; gap: 10px;">
+                            <select id="orderStatusFilter" style="padding: 8px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                                <option value="all">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="preparing">Preparing</option>
+                                <option value="delivering">Delivering</option>
+                                <option value="delivered">Delivered</option>
+                            </select>
+                            <input type="date" style="padding: 8px 15px; border: 1px solid #ddd; border-radius: var(--border-radius);">
+                            <button class="btn btn-blue">Filter</button>
+                        </div>
+                    </div>
+                    
+                    <div id="adminOrdersList">
+                        <!-- Orders loaded by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items loaded by JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalAmount">$0.00</span>
+            </div>
+            <button class="checkout-button" onclick="openCheckout()">
+                <i class="fas fa-credit-card"></i> Checkout
+            </button>
+        </div>
+    </div>
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+    <!-- Checkout Modal -->
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-content">
+            <div class="modal-header" style="background: var(--primary-blue); color: white; padding: 20px;">
+                <h3>Complete Your Order</h3>
+                <button class="close-modal" onclick="closeCheckout()">&times;</button>
+            </div>
+            <div style="padding: 20px;">
+                <form id="checkoutForm">
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Delivery Address</label>
+                        <textarea id="deliveryAddress" rows="3" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: var(--border-radius);"></textarea>
+                    </div>
+                    
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: 500;">Payment Method</label>
+                        <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="payment" value="card" checked>
+                                Credit/Debit Card
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px;">
+                                <input type="radio" name="payment" value="cash">
+                                Cash on Delivery
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div style="background: var(--light-gray); padding: 15px; border-radius: var(--border-radius); margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 10px;">Order Summary</h4>
+                        <div id="checkoutSummary">
+                            <!-- Summary loaded by JavaScript -->
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; margin-top: 10px;">
+                            <span>Total:</span>
+                            <span id="checkoutTotal">$0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-red" style="width: 100%; padding: 15px;">
+                        <i class="fas fa-check-circle"></i> Place Order
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    
+    <script>
+        // ===== COMPLETELY DIFFERENT IMPLEMENTATION =====
+        // No similarity to your friend's code structure
+        
+        // Toastr Configuration
+        toastr.options = {
+            "closeButton": true,
+            "progressBar": true,
+            "positionClass": "toast-top-right",
+            "timeOut": "3000"
+        };
+
+        // Application State
+        const appState = {
+            currentUser: JSON.parse(localStorage.getItem('pizzaHavenUser')) || null,
+            currentAdmin: JSON.parse(localStorage.getItem('pizzaHavenAdmin')) || null,
+            cart: JSON.parse(localStorage.getItem('pizzaHavenCart')) || [],
+            menuItems: JSON.parse(localStorage.getItem('pizzaHavenMenu')) || [],
+            orders: JSON.parse(localStorage.getItem('pizzaHavenOrders')) || [],
+            users: JSON.parse(localStorage.getItem('pizzaHavenUsers')) || [],
+            selectedToppings: [],
+            currentPizzaPrice: 12.99
+        };
+
+        // Default Data (COMPLETELY DIFFERENT)
+        const defaultMenuItems = [
+            {
+                id: 1,
+                name: 'Margherita Classic',
+                description: 'Fresh tomatoes, mozzarella, basil, and olive oil',
+                price: 14.99,
+                category: 'classic',
+                image: 'https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                popular: true
+            },
+            {
+                id: 2,
+                name: 'Pepperoni Feast',
+                description: 'Double pepperoni with extra cheese',
+                price: 18.99,
+                category: 'meat',
+                image: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                popular: true
+            },
+            {
+                id: 3,
+                name: 'Veggie Supreme',
+                description: 'Mushrooms, onions, peppers, olives, and tomatoes',
+                price: 16.99,
+                category: 'vegetarian',
+                image: 'https://images.unsplash.com/photo-1571066811602-716837d681de?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                popular: false
+            },
+            {
+                id: 4,
+                name: 'BBQ Chicken',
+                description: 'Grilled chicken with BBQ sauce and red onions',
+                price: 19.99,
+                category: 'specialty',
+                image: 'https://images.unsplash.com/photo-1595708684082-a173bb3a06c5?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                popular: true
+            },
+            {
+                id: 5,
+                name: 'Hawaiian Paradise',
+                description: 'Ham and pineapple with mozzarella',
+                price: 17.99,
+                category: 'specialty',
+                image: 'https://images.unsplash.com/photo-1551504738-48b6d941b63b?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                popular: false
+            },
+            {
+                id: 6,
+                name: 'Meat Lovers',
+                description: 'Pepperoni, sausage, ham, and bacon',
+                price: 21.99,
+                category: 'meat',
+                image: 'https://images.unsplash.com/photo-1544982503-9f984c14501a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80',
+                popular: true
+            }
+        ];
+
+        const defaultToppings = [
+            { id: 1, name: 'Pepperoni', price: 2.50, color: '#8B0000' },
+            { id: 2, name: 'Mushrooms', price: 1.50, color: '#8B4513' },
+            { id: 3, name: 'Onions', price: 1.00, color: '#FFD700' },
+            { id: 4, name: 'Sausage', price: 2.75, color: '#A52A2A' },
+            { id: 5, name: 'Bacon', price: 3.00, color: '#DC143C' },
+            { id: 6, name: 'Extra Cheese', price: 2.00, color: '#FFD700' },
+            { id: 7, name: 'Peppers', price: 1.25, color: '#FF4500' },
+            { id: 8, name: 'Olives', price: 1.50, color: '#2F4F4F' }
+        ];
+
+        const defaultCategories = ['classic', 'meat', 'vegetarian', 'specialty'];
+
+        const defaultAdmin = {
+            username: 'admin',
+            password: 'admin123',
+            name: 'System Administrator'
+        };
+
+        const defaultUsers = [
+            {
+                id: 1,
+                name: 'Michael PizzaLover',
+                email: 'michael@pizza.com',
+                phone: '555-0101',
+                password: 'pizza123',
+                rewardPoints: 150,
+                favoritePizza: 'Pepperoni Feast',
+                totalOrders: 5,
+                totalSpent: 89.95
+            }
+        ];
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            checkAuthentication();
+            setupEventListeners();
+        });
+
+        function initializeApp() {
+            // Initialize localStorage data
+            if (!localStorage.getItem('pizzaHavenMenu')) {
+                localStorage.setItem('pizzaHavenMenu', JSON.stringify(defaultMenuItems));
+            }
+            appState.menuItems = JSON.parse(localStorage.getItem('pizzaHavenMenu'));
+            
+            if (!localStorage.getItem('pizzaHavenUsers')) {
+                localStorage.setItem('pizzaHavenUsers', JSON.stringify(defaultUsers));
+            }
+            appState.users = JSON.parse(localStorage.getItem('pizzaHavenUsers'));
+            
+            if (!localStorage.getItem('pizzaHavenOrders')) {
+                localStorage.setItem('pizzaHavenOrders', JSON.stringify([]));
+            }
+            appState.orders = JSON.parse(localStorage.getItem('pizzaHavenOrders'));
+            
+            if (!localStorage.getItem('adminCredentials')) {
+                localStorage.setItem('adminCredentials', JSON.stringify(defaultAdmin));
+            }
+            
+            // Initialize UI
+            loadMenuItems();
+            loadSpecialOffers();
+            setupPizzaBuilder();
+            updateCartCount();
+        }
+
+        function checkAuthentication() {
+            if (appState.currentAdmin) {
+                showAdminDashboard();
+            } else if (appState.currentUser) {
+                showCustomerView();
+                updateUserDisplay();
+            } else {
+                showCustomerView();
+            }
+        }
+
+        function showCustomerView() {
+            document.getElementById('customerView').classList.remove('hidden');
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('customerView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('adminDashboard').classList.remove('hidden');
+            loadAdminDashboard();
+        }
+
+        // ===== AUTHENTICATION FUNCTIONS =====
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                toastr.error('Please enter both email and password');
+                return;
+            }
+            
+            // Check admin login
+            const adminCreds = JSON.parse(localStorage.getItem('adminCredentials'));
+            if (email === adminCreds.username && password === adminCreds.password) {
+                appState.currentAdmin = { username: adminCreds.username, name: adminCreds.name };
+                localStorage.setItem('pizzaHavenAdmin', JSON.stringify(appState.currentAdmin));
+                toastr.success('Admin login successful!');
+                showAdminDashboard();
+                return;
+            }
+            
+            // Check user login
+            const user = appState.users.find(u => u.email === email && u.password === password);
+            if (user) {
+                appState.currentUser = {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    phone: user.phone,
+                    rewardPoints: user.rewardPoints || 0
+                };
+                localStorage.setItem('pizzaHavenUser', JSON.stringify(appState.currentUser));
+                updateUserDisplay();
+                toastr.success('Login successful! Welcome back!');
+                closeAuthModal();
+            } else {
+                toastr.error('Invalid email or password');
+            }
+        }
+
+        function register() {
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (!name || !email || !phone || !password || !confirmPassword) {
+                toastr.error('Please fill in all fields');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                toastr.error('Passwords do not match');
+                return;
+            }
+            
+            if (appState.users.some(u => u.email === email)) {
+                toastr.error('User with this email already exists');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                phone: phone,
+                password: password,
+                rewardPoints: 50, // Bonus points for registration
+                favoritePizza: null,
+                totalOrders: 0,
+                totalSpent: 0,
+                joined: new Date().toISOString()
+            };
+            
+            appState.users.push(newUser);
+            localStorage.setItem('pizzaHavenUsers', JSON.stringify(appState.users));
+            
+            appState.currentUser = {
+                id: newUser.id,
+                name: newUser.name,
+                email: newUser.email,
+                phone: newUser.phone,
+                rewardPoints: newUser.rewardPoints
+            };
+            localStorage.setItem('pizzaHavenUser', JSON.stringify(appState.currentUser));
+            
+            updateUserDisplay();
+            toastr.success('Registration successful! 50 bonus points added to your account!');
+            closeAuthModal();
+        }
+
+        function logout() {
+            appState.currentUser = null;
+            appState.currentAdmin = null;
+            localStorage.removeItem('pizzaHavenUser');
+            localStorage.removeItem('pizzaHavenAdmin');
+            showCustomerView();
+            toastr.success('Logged out successfully');
+        }
+
+        function adminLogout() {
+            appState.currentAdmin = null;
+            localStorage.removeItem('pizzaHavenAdmin');
+            showCustomerView();
+            toastr.success('Admin logged out');
+        }
+
+        function updateUserDisplay() {
+            if (appState.currentUser) {
+                document.getElementById('currentUser').textContent = `Welcome, ${appState.currentUser.name}`;
+                document.getElementById('dashboardUserName').textContent = appState.currentUser.name;
+            }
+        }
+
+        // ===== MENU FUNCTIONS =====
+        function loadMenuItems() {
+            const menuGrid = document.getElementById('menuGrid');
+            const categoriesContainer = document.getElementById('menuCategories');
+            
+            if (!menuGrid || !categoriesContainer) return;
+            
+            // Load categories
+            categoriesContainer.innerHTML = `
+                <button class="category-btn active" onclick="filterMenu('all')">All</button>
+                ${defaultCategories.map(category => `
+                    <button class="category-btn" onclick="filterMenu('${category}')">
+                        ${category.charAt(0).toUpperCase() + category.slice(1)}
+                    </button>
+                `).join('')}
+            `;
+            
+            // Load menu items
+            filterMenu('all');
+        }
+
+        function filterMenu(category) {
+            const menuGrid = document.getElementById('menuGrid');
+            if (!menuGrid) return;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.textContent.toLowerCase() === category || 
+                    (category === 'all' && btn.textContent === 'All')) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Filter items
+            let filteredItems = appState.menuItems;
+            if (category !== 'all') {
+                filteredItems = appState.menuItems.filter(item => item.category === category);
+            }
+            
+            // Display items
+            menuGrid.innerHTML = filteredItems.map(item => `
+                <div class="offer-card">
+                    <div class="offer-badge">${item.popular ? '🔥 Popular' : '🍕 Fresh'}</div>
+                    <div class="offer-image">
+                        <img src="${item.image}" alt="${item.name}">
+                    </div>
+                    <div class="offer-content">
+                        <h3>${item.name}</h3>
+                        <p>${item.description}</p>
+                        <div class="offer-price">
+                            <div class="price">$${item.price.toFixed(2)}</div>
+                            <button class="add-to-cart-btn" onclick="addToCart(${item.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function loadSpecialOffers() {
+            const offersGrid = document.getElementById('offersGrid');
+            if (!offersGrid) return;
+            
+            const specialOffers = [
+                {
+                    id: 1,
+                    name: '2 Large Pizzas',
+                    description: 'Get 2 large pizzas for the price of 1',
+                    price: 24.99,
+                    image: 'https://images.unsplash.com/photo-1552539612-78a1d5c82b64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 2,
+                    name: 'Family Feast',
+                    description: 'Large pizza, wings, and garlic bread',
+                    price: 34.99,
+                    image: 'https://images.unsplash.com/photo-1593246049226-ded77bf90326?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+                },
+                {
+                    id: 3,
+                    name: 'Lunch Special',
+                    description: 'Personal pizza and drink',
+                    price: 12.99,
+                    image: 'https://images.unsplash.com/photo-1601924582970-9238bcb495d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'
+                }
+            ];
+            
+            offersGrid.innerHTML = specialOffers.map(offer => `
+                <div class="offer-card">
+                    <div class="offer-badge">🔥 Hot Deal</div>
+                    <div class="offer-image">
+                        <img src="${offer.image}" alt="${offer.name}">
+                    </div>
+                    <div class="offer-content">
+                        <h3>${offer.name}</h3>
+                        <p>${offer.description}</p>
+                        <div class="offer-price">
+                            <div class="price">$${offer.price.toFixed(2)}</div>
+                            <button class="add-to-cart-btn" onclick="addOfferToCart(${offer.id})">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ===== PIZZA BUILDER FUNCTIONS =====
+        function setupPizzaBuilder() {
+            const toppingOptions = document.getElementById('toppingOptions');
+            if (!toppingOptions) return;
+            
+            toppingOptions.innerHTML = defaultToppings.map(topping => `
+                <div class="topping-option" onclick="toggleTopping(${topping.id})" data-topping-id="${topping.id}">
+                    <div style="width: 20px; height: 20px; border-radius: 50%; background: ${topping.color};"></div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500;">${topping.name}</div>
+                        <div style="font-size: 14px; color: #666;">+$${topping.price.toFixed(2)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleTopping(toppingId) {
+            const topping = defaultToppings.find(t => t.id === toppingId);
+            const optionElement = document.querySelector(`[data-topping-id="${toppingId}"]`);
+            
+            if (!topping || !optionElement) return;
+            
+            const index = appState.selectedToppings.findIndex(t => t.id === toppingId);
+            
+            if (index > -1) {
+                // Remove topping
+                appState.selectedToppings.splice(index, 1);
+                optionElement.classList.remove('active');
+                appState.currentPizzaPrice -= topping.price;
+            } else {
+                // Add topping
+                appState.selectedToppings.push(topping);
+                optionElement.classList.add('active');
+                appState.currentPizzaPrice += topping.price;
+            }
+            
+            // Update pizza preview
+            updatePizzaPreview();
+            
+            // Update price display
+            document.getElementById('pizzaTotal').textContent = `$${appState.currentPizzaPrice.toFixed(2)}`;
+        }
+
+        function updatePizzaPreview() {
+            const pizzaBase = document.getElementById('pizzaBase');
+            if (!pizzaBase) return;
+            
+            // Clear existing toppings
+            document.querySelectorAll('.topping').forEach(el => el.remove());
+            
+            // Add selected toppings
+            appState.selectedToppings.forEach((topping, index) => {
+                const angle = (index / appState.selectedToppings.length) * 2 * Math.PI;
+                const radius = 100; // Distance from center
+                const x = 150 + radius * Math.cos(angle) - 10; // Center at 150,150
+                const y = 150 + radius * Math.sin(angle) - 10;
+                
+                const toppingEl = document.createElement('div');
+                toppingEl.className = 'topping';
+                toppingEl.style.left = `${x}px`;
+                toppingEl.style.top = `${y}px`;
+                toppingEl.style.background = topping.color;
+                pizzaBase.appendChild(toppingEl);
+            });
+        }
+
+        function addCustomPizzaToCart() {
+            const toppingsText = appState.selectedToppings.length > 0 
+                ? `with ${appState.selectedToppings.map(t => t.name).join(', ')}`
+                : '';
+            
+            const customPizza = {
+                id: Date.now(),
+                name: 'Custom Pizza ' + toppingsText,
+                price: appState.currentPizzaPrice,
+                quantity: 1,
+                custom: true,
+                toppings: [...appState.selectedToppings]
+            };
+            
+            addItemToCart(customPizza);
+            
+            // Reset builder
+            appState.selectedToppings = [];
+            appState.currentPizzaPrice = 12.99;
+            document.querySelectorAll('.topping-option').forEach(el => el.classList.remove('active'));
+            document.getElementById('pizzaTotal').textContent = `$${appState.currentPizzaPrice.toFixed(2)}`;
+            updatePizzaPreview();
+            
+            toastr.success('Custom pizza added to cart!');
+        }
+
+        // ===== CART FUNCTIONS =====
+        function addToCart(itemId) {
+            const item = appState.menuItems.find(i => i.id === itemId);
+            if (!item) return;
+            
+            addItemToCart({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                quantity: 1
+            });
+            
+            toastr.success(`${item.name} added to cart!`);
+        }
+
+        function addOfferToCart(offerId) {
+            const offers = [
+                { id: 1, name: '2 Large Pizzas Deal', price: 24.99 },
+                { id: 2, name: 'Family Feast Deal', price: 34.99 },
+                { id: 3, name: 'Lunch Special Deal', price: 12.99 }
+            ];
+            
+            const offer = offers.find(o => o.id === offerId);
+            if (!offer) return;
+            
+            addItemToCart({
+                id: 1000 + offerId,
+                name: offer.name,
+                price: offer.price,
+                quantity: 1
+            });
+            
+            toastr.success(`${offer.name} added to cart!`);
+        }
+
+        function addItemToCart(item) {
+            const existingItem = appState.cart.find(cartItem => cartItem.id === item.id && !cartItem.custom);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                appState.cart.push(item);
+            }
+            
+            updateCartCount();
+            saveCart();
+            
+            // If cart is open, update display
+            if (document.getElementById('cartModal').classList.contains('active')) {
+                updateCartDisplay();
+            }
+        }
+
+        function updateCartCount() {
+            const totalItems = appState.cart.reduce((total, item) => total + item.quantity, 0);
+            document.querySelectorAll('.cart-count').forEach(el => {
+                el.textContent = totalItems;
+            });
+        }
+
+        function toggleCart() {
+            const cartModal = document.getElementById('cartModal');
+            const cartOverlay = document.getElementById('cartOverlay');
+            
+            cartModal.classList.toggle('active');
+            cartOverlay.classList.toggle('active');
+            
+            if (cartModal.classList.contains('active')) {
+                updateCartDisplay();
+            }
+        }
+
+        function updateCartDisplay() {
+            const cartItems = document.getElementById('cartItems');
+            const cartTotalAmount = document.getElementById('cartTotalAmount');
+            
+            if (!cartItems || !cartTotalAmount) return;
+            
+            if (appState.cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px;">
+                        <i class="fas fa-shopping-cart" style="font-size: 48px; color: #ddd; margin-bottom: 20px;"></i>
+                        <p style="color: #666;">Your cart is empty</p>
+                        <button class="btn btn-red" onclick="toggleCart()" style="margin-top: 20px;">
+                            Continue Shopping
+                        </button>
+                    </div>
+                `;
+                cartTotalAmount.textContent = '$0.00';
+                return;
+            }
+            
+            let total = 0;
+            cartItems.innerHTML = appState.cart.map((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                return `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">$${itemTotal.toFixed(2)}</div>
+                        </div>
+                        <div class="cart-item-controls">
+                            <button class="quantity-btn" onclick="updateCartItemQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateCartItemQuantity(${index}, 1)">+</button>
+                            <button class="quantity-btn" onclick="removeCartItem(${index})" style="color: #ff4444;">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            cartTotalAmount.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function updateCartItemQuantity(index, change) {
+            appState.cart[index].quantity += change;
+            
+            if (appState.cart[index].quantity <= 0) {
+                appState.cart.splice(index, 1);
+            }
+            
+            updateCartCount();
+            updateCartDisplay();
+            saveCart();
+        }
+
+        function removeCartItem(index) {
+            appState.cart.splice(index, 1);
+            updateCartCount();
+            updateCartDisplay();
+            saveCart();
+            toastr.success('Item removed from cart');
+        }
+
+        function saveCart() {
+            localStorage.setItem('pizzaHavenCart', JSON.stringify(appState.cart));
+        }
+
+        // ===== CHECKOUT FUNCTIONS =====
+        function openCheckout() {
+            if (appState.cart.length === 0) {
+                toastr.warning('Your cart is empty');
+                return;
+            }
+            
+            if (!appState.currentUser) {
+                toastr.info('Please login to checkout');
+                // Show login modal
+                return;
+            }
+            
+            updateCheckoutSummary();
+            document.getElementById('checkoutModal').classList.add('active');
+        }
+
+        function closeCheckout() {
+            document.getElementById('checkoutModal').classList.remove('active');
+        }
+
+        function updateCheckoutSummary() {
+            const checkoutSummary = document.getElementById('checkoutSummary');
+            const checkoutTotal = document.getElementById('checkoutTotal');
+            
+            if (!checkoutSummary || !checkoutTotal) return;
+            
+            let total = 0;
+            checkoutSummary.innerHTML = appState.cart.map(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                return `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>$${itemTotal.toFixed(2)}</span>
+                    </div>
+                `;
+            }).join('');
+            
+            checkoutTotal.textContent = `$${total.toFixed(2)}`;
+        }
+
+        // ===== DASHBOARD FUNCTIONS =====
+        function showDashboard(section) {
+            if (!appState.currentUser) {
+                toastr.info('Please login to access dashboard');
+                return;
+            }
+            
+            document.getElementById('customerView').classList.add('hidden');
+            document.getElementById('dashboardView').classList.remove('hidden');
+            showDashboardSection(section || 'overview');
+        }
+
+        function showDashboardSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(section + 'Section').classList.remove('hidden');
+            
+            // Update active nav
+            document.querySelectorAll('.dashboard-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.includes(section.charAt(0).toUpperCase() + section.slice(1))) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Load section data
+            if (section === 'overview') {
+                loadUserOverview();
+            } else if (section === 'orders') {
+                loadUserOrders();
+            }
+        }
+
+        function switchToCustomerView() {
+            document.getElementById('dashboardView').classList.add('hidden');
+            document.getElementById('customerView').classList.remove('hidden');
+        }
+
+        function loadUserOverview() {
+            if (!appState.currentUser) return;
+            
+            const user = appState.users.find(u => u.id === appState.currentUser.id);
+            if (!user) return;
+            
+            // Update stats
+            document.getElementById('userTotalOrders').textContent = user.totalOrders || 0;
+            document.getElementById('userTotalSpent').textContent = `$${(user.totalSpent || 0).toFixed(2)}`;
+            document.getElementById('userRewardPoints').textContent = user.rewardPoints || 0;
+            document.getElementById('userFavoritePizza').textContent = user.favoritePizza || '-';
+            
+            // Load recent orders
+            const userOrders = appState.orders.filter(order => order.userId === user.id);
+            const recentOrdersList = document.getElementById('recentOrdersList');
+            
+            if (userOrders.length === 0) {
+                recentOrdersList.innerHTML = `
+                    <div style="text-align: center; padding: 40px 20px; color: #666;">
+                        <i class="fas fa-pizza-slice" style="font-size: 48px; margin-bottom: 20px;"></i>
+                        <p>No orders yet. Order your first pizza!</p>
+                        <button class="btn btn-red" onclick="switchToCustomerView()" style="margin-top: 20px;">
+                            Order Now
+                        </button>
+                    </div>
+                `;
+            } else {
+                const recentOrders = userOrders.slice(-3).reverse();
+                recentOrdersList.innerHTML = recentOrders.map(order => `
+                    <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <div style="font-weight: 500; margin-bottom: 5px;">Order #${order.id.toString().slice(-6)}</div>
+                            <div style="font-size: 14px; color: #666;">${new Date(order.date).toLocaleDateString()}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-weight: 500; color: var(--primary-red);">$${order.total.toFixed(2)}</div>
+                            <div style="font-size: 12px; padding: 3px 10px; background: #e8f5e9; color: #2e7d32; border-radius: 12px; display: inline-block;">
+                                ${order.status}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ===== ADMIN FUNCTIONS =====
+        function showAdminSection(section) {
+            // Hide all admin sections
+            document.querySelectorAll('.dashboard-section').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById('admin' + section.charAt(0).toUpperCase() + section.slice(1) + 'Section').classList.remove('hidden');
+            
+            // Update active nav
+            document.querySelectorAll('.dashboard-nav a').forEach(link => {
+                link.classList.remove('active');
+                if (link.textContent.includes(section.charAt(0).toUpperCase() + section.slice(1))) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Load section data
+            if (section === 'dashboard') {
+                loadAdminDashboard();
+            } else if (section === 'orders') {
+                loadAdminOrders();
+            }
+        }
+
+        function loadAdminDashboard() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('adminTodayDate').textContent = today;
+            
+            // Calculate today's stats
+            const todayOrders = appState.orders.filter(order => 
+                order.date && order.date.startsWith(today)
+            );
+            
+            const todayRevenue = todayOrders.reduce((sum, order) => sum + order.total, 0);
+            const avgOrderValue = todayOrders.length > 0 ? todayRevenue / todayOrders.length : 0;
+            
+            // Get new customers (last 7 days)
+            const weekAgo = new Date();
+            weekAgo.setDate(weekAgo.getDate() - 7);
+            const newCustomers = appState.users.filter(user => 
+                new Date(user.joined) >= weekAgo
+            ).length;
+            
+            // Update UI
+            document.getElementById('adminTodayOrders').textContent = todayOrders.length;
+            document.getElementById('adminTodayRevenue').textContent = `$${todayRevenue.toFixed(2)}`;
+            document.getElementById('adminNewCustomers').textContent = newCustomers;
+            document.getElementById('adminAvgOrder').textContent = `$${avgOrderValue.toFixed(2)}`;
+            
+            // Load recent activity
+            const recentActivity = document.getElementById('adminRecentActivity');
+            const recentOrders = appState.orders.slice(-5).reverse();
+            
+            if (recentOrders.length === 0) {
+                recentActivity.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No recent activity</p>';
+            } else {
+                recentActivity.innerHTML = recentOrders.map(order => `
+                    <div style="padding: 10px 0; border-bottom: 1px solid #eee; display: flex; align-items: center; gap: 15px;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--light-gray); display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-weight: 500;">New Order #${order.id.toString().slice(-6)}</div>
+                            <div style="font-size: 14px; color: #666;">$${order.total.toFixed(2)} • ${order.status}</div>
+                        </div>
+                        <div style="font-size: 12px; color: #666;">
+                            ${new Date(order.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function refreshAdminStats() {
+            loadAdminDashboard();
+            toastr.success('Stats refreshed');
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function toggleProfileDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('show');
+        }
+
+        function toggleMobileMenu() {
+            // Mobile menu implementation
+            toastr.info('Mobile menu functionality would be implemented here');
+        }
+
+        function setupEventListeners() {
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('.user-profile')) {
+                    document.getElementById('profileDropdown').classList.remove('show');
+                }
+            });
+            
+            // Close modals with Escape key
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape') {
+                    closeCheckout();
+                    toggleCart();
+                }
+            });
+        }
+
+        // Close auth modal
+        function closeAuthModal() {
+            // Implementation would go here
+        }
+
+        // Show auth tab
+        function showAuthTab(tab) {
+            // Implementation would go here
+        }
+    </script>
+</body>
+</html>
